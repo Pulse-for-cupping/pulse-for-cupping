@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نبض للحجامة - سنة وصحة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* General Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            line-height: 1.6;
+            background-color: #f4f4f4;
+            color: #333;
+            direction: rtl;
+            text-align: right;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+            overflow: hidden;
+        }
+
+        section {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        h1,
+        h2,
+        h3 {
+            color: #2c2c2c;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        p {
+            margin-bottom: 20px;
+            line-height: 1.8;
+            color: #555;
+            text-align: center;
+        }
+
+        /* Header */
+        .header {
+            background: #fff;
+            color: #333;
+            padding: 1.2rem 0;
+            border-bottom: 3px solid #b38b59;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 50px;
+            width: 50px;
+            border-radius: 50%;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo span {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #b38b59;
+        }
+
+        .nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav ul li {
+            margin-right: 25px;
+        }
+
+        .nav ul li a {
+            color: #555;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: #b38b59;
+            bottom: -5px;
+            right: 0;
+            transition: width 0.3s ease-in-out;
+        }
+
+        .nav ul li a:hover::after {
+            width: 100%;
+            left: 0;
+            right: auto;
+        }
+
+        /* Mobile Menu Icon & Overlay */
+        .menu-icon {
+            position: relative;
+            width: 35px;
+            height: 25px;
+            cursor: pointer;
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 50;
+        }
+
+        .menu-icon span {
+            display: block;
+            width: 100%;
+            height: 3px;
+            background-color: #b38b59;
+            border-radius: 2px;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .menu-icon.active span:nth-child(1) {
+            transform: translateY(11px) rotate(45deg);
+        }
+
+        .menu-icon.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-icon.active span:nth-child(3) {
+            transform: translateY(-11px) rotate(-45deg);
+        }
+
+        .mobile-nav-overlay {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 300px;
+            height: 100%;
+            background-color: #fff;
+            transition: right 0.3s ease-in-out;
+            z-index: 40;
+            padding-top: 5rem;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+            overflow-y: auto;
+        }
+
+        .mobile-nav-overlay.active {
+            right: 0;
+        }
+
+        .mobile-nav-overlay ul li {
+            width: 100%;
+            border-bottom: 1px solid #eee;
+        }
+
+        .mobile-nav-overlay ul li a {
+            display: block;
+            padding: 1rem 1.5rem;
+            color: #333;
+            font-size: 1.1rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .mobile-nav-overlay ul li a:hover {
+            background-color: #f0f0f0;
+        }
+        
+        /* Hero Section (Video) */
+        .hero-video {
+            position: relative;
+            width: 100%;
+            height: 90vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+        }
+
+        .hero-video video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+        }
+
+        .hero-video .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin: 30px auto;
+            color: #f0f0f0;
+            text-align: center;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #b38b59;
+            color: #fff;
+            padding: 12px 35px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(179, 139, 89, 0.4);
+        }
+
+        /* Why Us Section */
+        .why-us {
+            background-color: #f8f8f8;
+            text-align: center;
+        }
+
+        .why-us h2 {
+            font-size: 2.5rem;
+            color: #333;
+        }
+
+        .features {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-top: 40px;
+            gap: 20px;
+        }
+
+        .feature-item {
+            background: #fff;
+            padding: 40px 20px;
+            border-radius: 15px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            flex: 1 1 200px;
+            margin: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-item .icon {
+            font-size: 3.5rem;
+            display: block;
+            margin-bottom: 20px;
+            color: #b38b59;
+        }
+
+        /* About Section (Modified) */
+        .about-hijama {
+            background-color: #fff;
+            text-align: center;
+        }
+
+        .about-hijama h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .about-hijama .content {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        /* Services Section (New) */
+        .professional-services {
+            background-color: #f8f8f8;
+            text-align: center;
+        }
+
+        .professional-services h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .service-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .service-card {
+            background: #fff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-card .icon {
+            font-size: 4rem;
+            color: #b38b59;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .service-card .price {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #b38b59;
+            margin-bottom: 20px;
+        }
+
+
+        /* Services (Old) Section */
+        .services {
+            background-color: #fff;
+            text-align: center;
+        }
+
+        .intro-text {
+            max-width: 800px;
+            margin: 0 auto 50px;
+            font-size: 1.2rem;
+            color: #444;
+        }
+
+        .steps-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .step {
+            background: #f8f8f8;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+        }
+
+        .step h3 {
+            color: #b38b59;
+            margin-bottom: 15px;
+        }
+
+        .step img {
+            width: 100%;
+            max-width: 200px;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            background-color: #f8f8f8;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .testimonials h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+        }
+
+        .testimonial-carousel {
+            display: flex;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            padding-bottom: 20px;
+            position: relative;
+        }
+
+        .testimonial-card {
+            min-width: 300px;
+            flex: 0 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 0 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .testimonial-card .quote {
+            font-style: italic;
+            color: #666;
+            margin-bottom: 20px;
+            min-height: 80px;
+        }
+
+        .testimonial-card .author {
+            font-weight: bold;
+            color: #b38b59;
+            display: block;
+            text-align: center;
+        }
+        
+        /* Gallery Section */
+        .gallery {
+            background-color: #fff;
+            text-align: center;
+        }
+
+        .gallery h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+        }
+
+        .image-carousel {
+            display: flex;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            padding-bottom: 20px;
+            position: relative;
+        }
+
+        .gallery-item {
+            min-width: 300px;
+            flex: 0 0 auto;
+            background: #f8f8f8;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin: 0 15px;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .gallery-item img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Contact Section */
+        .contact {
+            background-color: #f8f8f8;
+            text-align: center;
+        }
+
+        .contact-info {
+            font-size: 1.3rem;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .contact-info p {
+            margin: 15px 0;
+            color: #333;
+            text-align: center;
+        }
+
+        .contact-info a {
+            color: #b38b59;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .contact-info a:hover {
+            color: #a0784a;
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #b38b59;
+            color: #fff;
+            padding: 40px 0;
+            text-align: right;
+        }
+        
+        .footer .container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            text-align: right;
+        }
+
+        .footer .col {
+            flex: 1 1 250px;
+            padding: 10px;
+        }
+
+        .footer h3 {
+            color: #fff;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            text-align: right;
+        }
+
+        .footer ul {
+            list-style: none;
+        }
+
+        .footer li {
+            margin-bottom: 10px;
+        }
+
+        .footer li a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer li a:hover {
+            color: #2c2c2c;
+        }
+        
+        .footer p {
+            color: #fff;
+            font-size: 1rem;
+            line-height: 1.8;
+            text-align: right;
+        }
+
+        .social-links {
+            margin-top: 20px;
+            display: flex;
+            gap: 15px;
+            justify-content: flex-start;
+        }
+
+        .social-links a {
+            color: #fff;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #2c2c2c;
+        }
+
+        /* Media Queries for Responsiveness */
+        @media (max-width: 768px) {
+            .nav {
+                display: none;
+            }
+            .menu-icon {
+                display: flex;
+            }
+            .header .container {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .features,
+            .about-content,
+            .steps-container {
+                flex-direction: column;
+            }
+            .feature-item,
+            .about-card {
+                width: 100%;
+                margin-bottom: 25px;
+            }
+            .footer .container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .footer h3, .footer p {
+                text-align: center;
+            }
+            .social-links {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="00.jpg" alt="شعار نبض للحجامة">
+                <span>نبض للحجامة</span>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#about-hijama">عن الحجامة</a></li>
+                    <li><a href="#services">خدماتنا</a></li>
+                    <li><a href="#gallery">معرض الصور</a></li>
+                    <li><a href="#testimonials">آراء العملاء</a></li>
+                    <li><a href="#contact">تواصل معنا</a></li>
+                </ul>
+            </nav>
+            <div class="menu-icon" id="mobileMenuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-nav-overlay" id="mobileNavOverlay">
+        <ul>
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#about-hijama">عن الحجامة</a></li>
+            <li><a href="#services">خدماتنا</a></li>
+            <li><a href="#gallery">معرض الصور</a></li>
+            <li><a href="#testimonials">آراء العملاء</a></li>
+            <li><a href="#contact">تواصل معنا</a></li>
+        </ul>
+    </div>
+
+    <section id="home" class="hero-video">
+        <div class="overlay"></div>
+        <video autoplay muted loop playsinline>
+            <source src="AQMgefOfJXhUu2PVELxXgl6uUde5m4VNTC2zWU9SEBK_9G2W_0QaPS66MNmHSin55fUYoik3t_OXXuRrgIn2ZfA3hCwYu9VzHFvqexosnRO-9A.mp4" type="video/mp4">
+        </video>
+        <div class="container hero-content">
+            <h1>نبض للحجامة: شفاؤك يبدأ من هنا بمشيئة الله</h1>
+            <p>بتحس بصداع، وجع ظهر أو مفاصل؟ إرهاق أو نومك متقطع؟ مع "نبض للحجامة" رح تحصل على جلسة حجامة منزلية مميزة وأنت مرتاح في بيتك، على يد ممرضين مؤهلين حاصلين على شهادة من **البورد الأمريكي في الحجامة**، وبأعلى معايير الراحة والسلامة. صحتك أغلى ما تملك، والحجامة هي سنة نبوية ووسيلة طبيعية لتعزيزها.</p>
+            <a href="#contact" class="btn">احجز موعدك الآن</a>
+        </div>
+    </section>
+
+    <section class="why-us">
+        <div class="container">
+            <h2>لماذا تختار "نبض للحجامة"؟</h2>
+            <div class="features">
+                <div class="feature-item">
+                    <i class="fas fa-hand-holding-medical icon"></i>
+                    <h3>راحة تامة</h3>
+                    <p>سرير خاص بالحجامة يوفر لك الاسترخاء الكامل. نحن نصل إليك بكافة الأدوات لضمان راحتك القصوى.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-shield-alt icon"></i>
+                    <h3>أمان ونظافة</h3>
+                    <p>نستخدم أدوات جديدة ومعقمة 100% لكل شخص، ونلتزم بأعلى معايير النظافة والسلامة الصحية.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-stethoscope icon"></i>
+                    <h3>اطمئنان صحي</h3>
+                    <p>فحص شامل قبل الجلسة (ضغط، سكري، حرارة، أكسجين) لضمان أن الحجامة مناسبة لحالتك.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-house-chimney icon"></i>
+                    <h3>خدمة منزلية</h3>
+                    <p>نصل إليك في المفرق وضواحيها بكل خصوصية، لنوفر عليك عناء التنقل ونمنحك تجربة مميزة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about-hijama" class="about-hijama">
+        <div class="container">
+            <h2>ما هي الحجامة؟</h2>
+            <div class="content">
+                <p class="mb-6">الحجامة هي ممارسة طبية قديمة تعود جذورها إلى آلاف السنين، وتعتبر من أساليب الطب البديل الفعالة في علاج العديد من الأمراض وتحسين الصحة العامة. تعتمد على وضع أكواب خاصة على الجلد لخلق شفط، مما يساعد على سحب الدم الراكد والسموم إلى سطح الجلد، وبالتالي تحسين الدورة الدموية وتخفيف الآلام.</p>
+                <p class="mb-6">تُعرف الحجامة بفوائدها المتعددة، بما في ذلك تخفيف آلام العضلات والمفاصل، تحسين وظائف الجهاز المناعي، تقليل التوتر، والمساعدة في علاج بعض الأمراض المزمنة. نحن في مركز نبض للحجامة نلتزم بأعلى معايير النظافة والسلامة، ونقدم جلسات مخصصة لتلبية احتياجاتك الفردية.</p>
+                <p>اكتشف كيف يمكن للحجامة أن تحدث فرقاً إيجابياً في حياتك.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="professional-services">
+        <div class="container">
+            <h2>خدماتنا الاحترافية</h2>
+            <div class="service-cards">
+
+                <div class="service-card">
+                    <i class="fas fa-wind icon"></i>
+                    <h3>الحجامة العلاجية</h3>
+                    <p>تخلق شفطًا لتحسين تدفق الدم والطاقة، وتُستخدم لتخفيف الآلام العضلية والتوتر.</p>
+                    <div class="price">15 دينار</div>
+                    <a href="#contact" class="btn">احجز الآن</a>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-heartbeat icon"></i>
+                    <h3>الحجامة الوقائية</h3>
+                    <p>مخصصة للأشخاص الأصحاء بهدف تعزيز المناعة وتنشيط الدورة الدموية وتنظيف الجسم.</p>
+                    <div class="price">15 دينار</div>
+                    <a href="#contact" class="btn">احجز الآن</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services">
+        <div class="container">
+            <h2>جلسة علاجية متكاملة: الراحة تبدأ من بيتك!</h2>
+            <p class="intro-text">جلساتنا ليست مجرد حجامة، بل هي تجربة علاجية متكاملة تهدف إلى توفير أقصى درجات الراحة والأمان لك في منزلك.</p>
+            <div class="steps-container">
+                <div class="step">
+                    <i class="fas fa-heartbeat icon"></i>
+                    <h3>1. الفحص الصحي الشامل</h3>
+                    <p>نبدأ بالاطمئنان على حالتك الصحية من خلال قياس ضغط الدم، نسبة السكر، أوكسجين الدم، ودرجة الحرارة.</p>
+                </div>
+                <div class="step">
+                    <i class="fas fa-spa icon"></i>
+                    <h3>2. المراحل الأربعة للجلسة</h3>
+                    <p>جلسة متكاملة تبدأ بمساج مريح، ثم الحجامة المتزحلقة، تليها الحجامة الجافة، وتنتهي بالحجامة الرطبة لتعزيز الفائدة.</p>
+                </div>
+                <div class="step">
+                    <i class="fas fa-tools icon"></i>
+                    <h3>3. أدوات ونظافة</h3>
+                    <p>نستخدم 10 كاسات حسب المواضع التي تحتاجها، وجميع الأدوات المستخدمة جديدة تمامًا ومعقمة بنسبة 100%.</p>
+                </div>
+                <div class="step">
+                    <i class="fas fa-chair icon"></i>
+                    <h3>4. الراحة التامة</h3>
+                    <p>نوفر سريرًا مخصصًا للحجامة والمساج لضمان راحتك الكاملة خلال الجلسة، والخدمة تصل إليك في منزلك.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <h2>معرض الصور</h2>
+            <div class="image-carousel">
+                <div class="gallery-item"><img src="https://via.placeholder.com/400x400.png?text=صورة+1" alt="صورة حجامة 1"></div>
+                <div class="gallery-item"><img src="https://via.placeholder.com/400x400.png?text=صورة+2" alt="صورة حجامة 2"></div>
+                <div class="gallery-item"><img src="https://via.placeholder.com/400x400.png?text=صورة+3" alt="صورة حجامة 3"></div>
+                <div class="gallery-item"><img src="https://via.placeholder.com/400x400.png?text=صورة+4" alt="صورة حجامة 4"></div>
+                <div class="gallery-item"><img src="https://via.placeholder.com/400x400.png?text=صورة+5" alt="صورة حجامة 5"></div>
+                <div class="gallery-item"><img src="https://via.placeholder.com/400x400.png?text=صورة+6" alt="صورة حجامة 6"></div>
+                <div class="gallery-item"><img src="https://via.placeholder.com/400x400.png?text=صورة+7" alt="صورة حجامة 7"></div>
+                <div class="gallery-item"><img src="https://via.placeholder.com/400x400.png?text=صورة+8" alt="صورة حجامة 8"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <h2>ماذا يقول عملاؤنا؟</h2>
+            <div class="testimonial-carousel">
+                <div class="testimonial-card">
+                    <p class="quote">"شاب خلوق جدآ ماشاء الله عليك وشغل نضيف من عده وفحص."</p>
+                    <p class="author">- محمد الوقفي للتكييف والتبريد</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="quote">"الحمدلله رب العالمين.. تم التجربة وعمل حجامة ولله الحمد موفقة."</p>
+                    <p class="author">- أبوالوليد المقدادي</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="quote">"ماشاء الله ياهيك الحجامه يابلا الله يرزقك ويوفقك."</p>
+                    <p class="author">- Morhaf Alkaldy</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="quote">"ما شاء الله تبارك الله ..بالتوفيق ان شاء الله."</p>
+                    <p class="author">- د. حماد المشاقبة</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="quote">"الله يعطيك الف عافيه بصراحه متوقعت بسهوله هذا محسيت في ألم حتى المعدات شيء نظيف ومعقم ومواعيدكم دقيقه جداً وانصح الجميع يعمل الحجامه ولك جزيل الشكر أخي الكريم."</p>
+                    <p class="author">- عبد الله المردك السرحان</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>تواصل معنا الآن</h2>
+            <p class="intro-text">جاهز لتبدأ رحلتك نحو صحة أفضل؟ احجز موعدك الآن وسنصل إليك.</p>
+            <div class="contact-info">
+                <p><strong>الموقع:</strong> خدمة منزلية في المفرق وضواحيها - الأردن.</p>
+                <p><strong>واتساب:</strong> <a href="https://wa.me/+962779739621" target="_blank">+962 7 7973 9621</a></p>
+                <p><strong>اتصال مباشر:</strong> <a href="tel:+962782864721">+962 7 8286 4721</a></p>
+                <p><strong>بريد إلكتروني:</strong> <a href="mailto:hejama41@gmail.com">hejama41@gmail.com</a></p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="col">
+                <h3>نبض للحجامة</h3>
+                <p>نحن نوفر بقوة الشفاء الطبيعي من خلال الحجامة ونلتزم بتقديم أعلى مستويات الرعاية والاحترافية لعملائنا.</p>
+            </div>
+            <div class="col">
+                <h3>روابط سريعة</h3>
+                <ul>
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#services">خدماتنا</a></li>
+                    <li><a href="#gallery">معرض الصور</a></li>
+                    <li><a href="#contact">احجز الآن</a></li>
+                </ul>
+            </div>
+            <div class="col">
+                <h3>تواصل معنا</h3>
+                <p><strong>الهاتف:</strong> +962 7 7973 9621</p>
+                <p><strong>البريد الإلكتروني:</strong> hejama41@gmail.com</p>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/nabdh_for_hijama/" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/profile.php?id=100067300300331" target="_blank"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="container" style="text-align: center; border-top: 1px solid #fff; padding-top: 20px; margin-top: 20px;">
+            <p>&copy; 2025 نبض للحجامة. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+                // Close mobile menu if open
+                if (document.getElementById('mobileNavOverlay').classList.contains('active')) {
+                    document.getElementById('mobileNavOverlay').classList.remove('active');
+                    document.getElementById('mobileMenuToggle').classList.remove('active');
+                }
+            });
+        });
+
+        // Toggle mobile menu
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const mobileNavOverlay = document.getElementById('mobileNavOverlay');
+
+        mobileMenuToggle.addEventListener('click', () => {
+            mobileMenuToggle.classList.toggle('active');
+            mobileNavOverlay.classList.toggle('active');
+        });
+
+        // Testimonial Carousel Autoplay
+        const testimonialCarousel = document.querySelector('.testimonial-carousel');
+        let testimonialScrollInterval;
+        const testimonialScrollSpeed = 5000;
+
+        function autoScrollTestimonials() {
+            if (testimonialCarousel.scrollLeft + testimonialCarousel.clientWidth >= testimonialCarousel.scrollWidth) {
+                testimonialCarousel.scrollLeft = 0;
+            } else {
+                testimonialCarousel.scrollLeft += testimonialCarousel.querySelector('.testimonial-card').clientWidth + 30;
+            }
+        }
+
+        testimonialScrollInterval = setInterval(autoScrollTestimonials, testimonialScrollSpeed);
+
+        testimonialCarousel.addEventListener('mouseenter', () => clearInterval(testimonialScrollInterval));
+        testimonialCarousel.addEventListener('mouseleave', () => testimonialScrollInterval = setInterval(autoScrollTestimonials, testimonialScrollSpeed));
+
+        // Gallery Carousel Autoplay
+        const imageCarousel = document.querySelector('.image-carousel');
+        let imageScrollInterval;
+        const imageScrollSpeed = 5000;
+
+        function autoScrollImages() {
+            if (imageCarousel.scrollLeft + imageCarousel.clientWidth >= imageCarousel.scrollWidth) {
+                imageCarousel.scrollLeft = 0;
+            } else {
+                imageCarousel.scrollLeft += imageCarousel.querySelector('.gallery-item').clientWidth + 30;
+            }
+        }
+
+        imageScrollInterval = setInterval(autoScrollImages, imageScrollSpeed);
+
+        imageCarousel.addEventListener('mouseenter', () => clearInterval(imageScrollInterval));
+        imageCarousel.addEventListener('mouseleave', () => imageScrollInterval = setInterval(autoScrollImages, imageScrollSpeed));
+    </script>
+
+</body>
+
+</html>
